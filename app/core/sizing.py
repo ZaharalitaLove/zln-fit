@@ -10,7 +10,7 @@ class SizeResult:
 
 def load_chart(path)-> dict:
     return json.loads(Path(path).read_text())
-def reccomended(width_mm:float, chart:dict)-> SizeResult:
+def recommend(width_mm:float, chart:dict)-> SizeResult:
 
     sizes = sorted(chart["sizes"], key= lambda s: s["width_mm"], reverse=True)
     tol = chart.get("boundary_tolerance_mm", 0.3)
@@ -38,7 +38,7 @@ def reccomended(width_mm:float, chart:dict)-> SizeResult:
 
     chosen_size = sizes[idx]["size"]
     if ambiguous:
-        return SizeResult(chosen_size,"low","Close to another size. A sizing kit is reccomended for a more precise fit.")
+        return SizeResult(chosen_size,"low","Close to another size. A sizing kit is recommend for a more precise fit.")
     return SizeResult(chosen_size, "high")
 
 
